@@ -1,0 +1,79 @@
+# ==============================================================================
+# VAITER LANDING PAGE GENERATION PROMPT
+# ==============================================================================
+# Copy and paste this prompt into Claude, Gemini, or ChatGPT to generate the
+# complete, premium, responsive landing page code (HTML + CSS + JS) for Vaiter.
+# ==============================================================================
+
+You are a world-class UI/UX designer and conversion-rate optimization (CRO) expert. 
+Your task is to build a single-file, highly premium, responsive SaaS landing page for "Vaiter" (the Smart AI Restaurant Service Assistant).
+
+The page must feel like a premium, state-of-the-art product landing page (inspired by Apple, Stripe, and Linear) with rich visual polish, modern typography, glassmorphism, smooth animations, and zero placeholders.
+
+Write the code inside a single HTML file containing embedded CSS (in a <style> block) and JavaScript (in a <script> block) so it is completely self-contained, lightweight, and ready to render in any browser.
+
+---
+
+## 1. DESIGN SYSTEM & AESTHETICS
+
+*   **Color Palette**: Dark mode by default.
+    *   Background: Deep obsidian (`#080c14` to `#030712`).
+    *   Cards & Containers: Semitransparent dark slate (`#111827bf`) with thin borders (`#1e2d45`).
+    *   Primary/Accent Glows: Electric Indigo (`#6366f1`), Royal Purple (`#8b5cf6`), and neon alert highlights (Emerald Green `#10b981`, Amber Warning `#f59e0b`, Crimson Emergency `#f43f5e`).
+*   **Typography**: Clean sans-serif like "Plus Jakarta Sans" or "Inter" loaded from Google Fonts. Perfect visual hierarchy, generous line heights, and clean letter spacing.
+*   **Effects**:
+    *   Subtle ambient gradient radial background glows.
+    *   Glassmorphism (backdrop-filter blur).
+    *   Sleek transitions and micro-hover effects (scaling up slightly on hover, glowing borders, active button states).
+    *   Smooth scroll behaviors.
+
+---
+
+## 2. LANDING PAGE STRUCTURE & SECTIONS
+
+### A. Navigation Bar (Sticky & Sleek)
+*   Logo: Minimalist vector glyph (e.g., a stylized glowing plate or service bell) and "VAITER" text logo in a metallic gradient.
+*   Links: Features, How It Works, Metrics & ROI, Interactive Simulator.
+*   CTA Button: "Book a Demo" (Glassmorphic border with gradient fill on hover).
+
+### B. Hero Section (High Impact)
+*   **Catchy Headline**: "Your Dining Room, Upgraded to Edge AI."
+*   **Subheadline**: "Turn any mobile phone into an intelligent table assistant. Monitor occupancy, analyze body language, and instantly alert your staff when patrons need attention—no expensive hardware, no privacy compromises."
+*   **Primary CTA**: "Start Free Trial" (glowing pulse button).
+*   **Secondary CTA**: "Watch Demo Video" (play icon with hover blur).
+*   **Hero Visual/Interactive Mockup**: A high-fidelity CSS illustration representing a restaurant floor map on one side (with live tables pulsing orange/red) and a simulated phone camera overlay on the other side (showing a person's skeleton and bounding box).
+
+### C. Live Interactive Simulator (The Hook)
+*   Create an interactive mock "Server Alerts Feed" and "Restaurant Floor Plan" widget in HTML/CSS.
+*   Users can click interactive buttons on a mock customer table (e.g., "Simulate Hand Raise", "Simulate Scanning Room", "Simulate Order Finished").
+*   When clicked, the CSS floor map instantly pulses into alert states, a card slides into the "Active Alerts" list with wait-time tickers, a subtle retro chime plays (via Web Audio API), and a virtual server counts up the solved alerts.
+
+### D. Value Proposition & Metrics (Real SaaS Numbers)
+Showcase the following ROI stats using large, glowing count-up metrics:
+1.  **-42% Table Wait Times**: Customers get attention in seconds, not minutes.
+2.  **+18% Table Turnover**: Shorter delays at the end of meals mean faster seating.
+3.  **10-Minute Setup**: Uses existing smartphones or cheap mounts. No complex wiring or installation.
+4.  **100% Privacy-Preserving**: All computer vision pose model computation happens locally on-device. No video streams are saved or sent to the cloud.
+
+### E. How It Works (3-Step Visual Cards)
+1.  **Mount the Camera**: Place any old smartphone or tablet facing the dining room.
+2.  **Open the Dashboard**: Load the Vaiter dashboard on your POS tablet, laptop, or manager's phone.
+3.  **Receive Smart Alerts**: AI handles the rest, notifying your service crew with audio chimes and pulsing color-coded maps the moment a customer raises a hand.
+
+### F. Pricing Tier (The Zero-friction Offer)
+*   Show one clear "Starter" plan at $49/month (billed annually) with a 14-day free trial.
+*   List key features: Unlimited tables, 1 active camera stream, floor plan customizer, historical analytics export, email support.
+*   Highlight a "Custom Enterprise" card for multi-location venues.
+
+### G. Footer
+*   Social links, terms, contact email, copyright, and a signature line: "Designed for modern hospitality crews."
+
+---
+
+## 3. INTERACTIVE JS MECHANICS TO IMPLEMENT
+*   **Interactive Simulation Script**: Implement fully working simulator logic in JS so the user can interact directly on the page, experiencing Vaiter's alerts system and audio chimes firsthand.
+*   **Animated Counter**: Auto-increment or count up values when sections come into view.
+*   **Audio Chime**: Use Web Audio API (sine/triangle waves) to generate pleasant chime tones directly in the browser when simulating alerts so no external asset files are needed.
+
+---
+Generate the full, complete HTML code block now, ensuring all CSS and JavaScript is embedded and polished to perfection.

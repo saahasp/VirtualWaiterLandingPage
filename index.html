@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaiter | Smart AI Restaurant Service Assistant</title>
+    <meta name="description" content="Turn any mobile phone into an intelligent table assistant with Vaiter. Monitor occupancy and alert staff instantly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-obsidian: #050810;
+            --bg-darker: #03050a;
+            --card-slate: rgba(17, 24, 39, 0.75);
+            --border-slate: rgba(30, 45, 69, 0.8);
+            --electric-indigo: #6366f1;
+            --royal-purple: #8b5cf6;
+            --emerald-green: #10b981;
+            --amber-warning: #f59e0b;
+            --crimson-emergency: #f43f5e;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: var(--card-slate);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-slate);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--electric-indigo), var(--royal-purple));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-btn:hover::before {
+            opacity: 1;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--electric-indigo), var(--royal-purple));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: background 0.3s, backdrop-filter 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 8, 16, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-slate);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .logo-text {
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--electric-indigo), var(--royal-purple));
+            box-shadow: 0 0 15px var(--electric-indigo);
+            position: relative;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 12px; height: 4px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 30%, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .play-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .play-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .play-icon::after {
+            content: '';
+            width: 0; height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 10px solid white;
+            margin-left: 3px;
+        }
+
+        .play-btn:hover .play-icon {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        /* Hero Visual Mockup */
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .mockup-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(5deg) rotateY(-10deg); }
+            50% { transform: translateY(-20px) rotateX(8deg) rotateY(-8deg); }
+        }
+
+        .phone-mockup {
+            position: absolute;
+            right: 10%;
+            top: 15%;
+            width: 260px;
+            height: 520px;
+            border-radius: 40px;
+            border: 8px solid #1f2937;
+            background: #000;
+            overflow: hidden;
+            box-shadow: -20px 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+            z-index: 2;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 25px;
+            background: #1f2937;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect width="100" height="100" fill="%23111827"/><circle cx="50" cy="50" r="40" fill="none" stroke="%23374151" stroke-width="2"/></svg>');
+            background-size: 50px;
+            position: relative;
+        }
+
+        .skeleton-box {
+            position: absolute;
+            border: 2px solid var(--emerald-green);
+            border-radius: 4px;
+            top: 40%; left: 30%; width: 40%; height: 35%;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4) inset, 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .skeleton-line {
+            position: absolute;
+            background: var(--emerald-green);
+        }
+
+        .map-mockup {
+            position: absolute;
+            left: 5%;
+            top: 25%;
+            width: 400px;
+            height: 350px;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transform: translateZ(-50px);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            z-index: 1;
+        }
+
+        .map-table {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.3);
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .map-table::before {
+            content: '';
+            position: absolute;
+            width: 140%; height: 140%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .table-alert {
+            background: rgba(244, 63, 94, 0.2);
+            border-color: var(--crimson-emergency);
+            color: var(--crimson-emergency);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(244, 63, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+        }
+
+        /* Simulator Section */
+        .simulator-section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sim-controls, .sim-feed {
+            padding: 2rem;
+            border-radius: 24px;
+        }
+
+        .control-btn {
+            width: 100%;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-slate);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.alerting:hover { border-color: var(--crimson-emergency); }
+        .control-btn.warning:hover { border-color: var(--amber-warning); }
+        .control-btn.success:hover { border-color: var(--emerald-green); }
+
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 300px;
+        }
+
+        .feed-item {
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(17, 24, 39, 0.8);
+            border-left: 4px solid transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .feed-item.type-hand { border-color: var(--crimson-emergency); }
+        .feed-item.type-scan { border-color: var(--amber-warning); }
+        
+        .feed-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .stat-badge {
+            text-align: center;
+        }
+        .stat-badge .val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--emerald-green);
+        }
+
+        /* Metrics */
+        .metrics {
+            padding: 6rem 5%;
+            background: var(--bg-darker);
+            position: relative;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .metric-card {
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .metric-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* How it works */
+        .steps {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            padding: 2.5rem;
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px; right: 20px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.03);
+            line-height: 1;
+        }
+
+        .step-icon {
+            width: 50px; height: 50px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--electric-indigo);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 6rem 5%;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            .sim-grid { grid-template-columns: 1fr; }
+            .hero { flex-direction: column; text-align: center; padding-top: 6rem; }
+            .hero-ctas { justify-content: center; }
+            .hero-visual { display: none; }
+        }
+
+        .price-card {
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .price-card.featured {
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.1) 0%, rgba(17, 24, 39, 0.8) 100%);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+
+        .price-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .price-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .check { color: var(--emerald-green); }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--border-slate);
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .footer-logo {
+            display: flex; justify-content: center; align-items: center; gap: 0.5rem;
+            margin-bottom: 1rem; font-weight: 700; color: white;
+        }
+        
+        .footer-links {
+            display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem;
+        }
+        
+        .footer-links a { color: var(--text-muted); text-decoration: none; }
+        .footer-links a:hover { color: white; }
+
+        .signature { margin-top: 2rem; font-size: 0.85rem; opacity: 0.6; }
+
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">VAITER</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#metrics">Metrics & ROI</a></li>
+            <li><a href="#simulator">Simulator</a></li>
+        </ul>
+        <button class="glass-btn">Book a Demo</button>
+    </nav>
+
+    <section class="hero" id="features">
+        <div class="hero-content">
+            <h1>Your Dining Room,<br>Upgraded to Edge AI.</h1>
+            <p class="hero-desc">Turn any mobile phone into an intelligent table assistant. Monitor occupancy, analyze body language, and instantly alert your staff when patrons need attention—no expensive hardware, no privacy compromises.</p>
+            <div class="hero-ctas">
+                <button class="primary-btn">Start Free Trial</button>
+                <a href="#" class="play-btn">
+                    <div class="play-icon"></div>
+                    Watch Demo Video
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="mockup-container">
+                <div class="glass map-mockup">
+                    <div class="map-table">T1</div>
+                    <div class="map-table table-alert">T2</div>
+                    <div class="map-table">T3</div>
+                    <div class="map-table">T4</div>
+                    <div class="map-table">T5</div>
+                    <div class="map-table">T6</div>
+                </div>
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="skeleton-box">
+                            <div class="skeleton-line" style="top: 10%; left: 45%; width: 10px; height: 10px; border-radius: 50%;"></div>
+                            <div class="skeleton-line" style="top: 30%; left: 50%; width: 2px; height: 40%;"></div>
+                            <div class="skeleton-line" style="top: 35%; left: 20%; width: 60%; height: 2px; transform: rotate(-20deg);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulator" class="simulator-section">
+        <h2 class="section-title">Live Interactive Simulator</h2>
+        <p class="section-subtitle">Experience how Vaiter alerts your staff the moment a customer needs attention.</p>
+        
+        <div class="sim-grid">
+            <div class="glass sim-controls">
+                <div class="stats-bar">
+                    <div class="stat-badge">
+                        <div class="val" id="solved-count">0</div>
+                        <div style="font-size:0.8rem; color: var(--text-muted)">Alerts Solved</div>
+                    </div>
+                    <div class="stat-badge">
+                        <div class="val" style="color:var(--text-main)">12</div>
+                        <div style="font-size:0.8rem; color: var(--text-muted)">Active Tables</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-bottom: 1.5rem;">Simulate Customer Action</h3>
+                <button class="control-btn alerting" onclick="triggerAlert('hand')">
+                    <span>🙋 Simulate Hand Raise</span>
+                    <span style="color:var(--crimson-emergency)">Critical</span>
+                </button>
+                <button class="control-btn warning" onclick="triggerAlert('scan')">
+                    <span>👀 Simulate Scanning Room</span>
+                    <span style="color:var(--amber-warning)">Warning</span>
+                </button>
+                <button class="control-btn success" onclick="solveAlert()">
+                    <span>✅ Simulate Order Taken</span>
+                    <span style="color:var(--emerald-green)">Resolve</span>
+                </button>
+            </div>
+            
+            <div class="glass sim-feed">
+                <h3 style="margin-bottom: 1.5rem; display: flex; justify-content: space-between;">
+                    Active Alerts Feed 
+                    <span style="font-size: 0.8rem; background: rgba(244, 63, 94, 0.2); color: var(--crimson-emergency); padding: 2px 8px; border-radius: 10px;" id="alert-badge">0 Active</span>
+                </h3>
+                <div class="feed-list" id="feed-list">
+                    <div style="text-align:center; color:var(--text-muted); margin-top: 2rem;" id="empty-state">
+                        All tables served. Waiting for activity...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="metrics" class="metrics">
+        <h2 class="section-title">Real SaaS ROI</h2>
+        <p class="section-subtitle">Metrics that transform your bottom line.</p>
+        
+        <div class="metrics-grid">
+            <div class="glass metric-card">
+                <div class="metric-value" data-target="42">-0%</div>
+                <div class="metric-label">Table Wait Times</div>
+                <p class="metric-desc">Customers get attention in seconds, not minutes.</p>
+            </div>
+            <div class="glass metric-card">
+                <div class="metric-value" data-target="18">+0%</div>
+                <div class="metric-label">Table Turnover</div>
+                <p class="metric-desc">Shorter delays at the end of meals mean faster seating.</p>
+            </div>
+            <div class="glass metric-card">
+                <div class="metric-value" data-target="10">0</div>
+                <div class="metric-label">Minute Setup</div>
+                <p class="metric-desc">Uses existing smartphones. No complex wiring.</p>
+            </div>
+            <div class="glass metric-card">
+                <div class="metric-value" data-target="100">0%</div>
+                <div class="metric-label">Privacy Preserving</div>
+                <p class="metric-desc">Local AI on-device. No cloud video streams.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="steps">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Deploy intelligent service in three simple steps.</p>
+        
+        <div class="steps-grid">
+            <div class="glass step-card">
+                <div class="step-num">1</div>
+                <div class="step-icon">📱</div>
+                <h3 class="step-title">Mount the Camera</h3>
+                <p style="color:var(--text-muted)">Place any old smartphone or tablet securely facing the dining room. Download the Vaiter app.</p>
+            </div>
+            <div class="glass step-card">
+                <div class="step-num">2</div>
+                <div class="step-icon">💻</div>
+                <h3 class="step-title">Open the Dashboard</h3>
+                <p style="color:var(--text-muted)">Load the Vaiter dashboard on your POS tablet, laptop, or manager's phone to see the live floor plan.</p>
+            </div>
+            <div class="glass step-card">
+                <div class="step-num">3</div>
+                <div class="step-icon">🔔</div>
+                <h3 class="step-title">Receive Smart Alerts</h3>
+                <p style="color:var(--text-muted)">AI handles the rest, notifying your service crew with audio chimes and pulsing color-coded maps instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2 class="section-title">Zero-Friction Pricing</h2>
+        <p class="section-subtitle">Start upgrading your service today with no risk.</p>
+        
+        <div class="pricing-grid">
+            <div class="glass price-card featured">
+                <h3 style="font-size:1.5rem">Starter</h3>
+                <p style="color:var(--text-muted)">Perfect for single-location venues.</p>
+                <div class="price">$49<span>/mo</span></div>
+                <p style="font-size:0.85rem; color:var(--text-muted)">Billed annually. 14-day free trial.</p>
+                <ul class="price-features">
+                    <li><span class="check">✓</span> Unlimited tables</li>
+                    <li><span class="check">✓</span> 1 active camera stream</li>
+                    <li><span class="check">✓</span> Floor plan customizer</li>
+                    <li><span class="check">✓</span> Historical analytics export</li>
+                    <li><span class="check">✓</span> Email support</li>
+                </ul>
+                <button class="primary-btn" style="width:100%">Start 14-Day Free Trial</button>
+            </div>
+            <div class="glass price-card">
+                <h3 style="font-size:1.5rem">Custom Enterprise</h3>
+                <p style="color:var(--text-muted)">For multi-location & hospitality groups.</p>
+                <div class="price">Custom</div>
+                <p style="font-size:0.85rem; color:var(--text-muted)">Tailored to your scale.</p>
+                <ul class="price-features">
+                    <li><span class="check">✓</span> Everything in Starter</li>
+                    <li><span class="check">✓</span> Unlimited camera streams</li>
+                    <li><span class="check">✓</span> POS Integration API</li>
+                    <li><span class="check">✓</span> Dedicated account manager</li>
+                    <li><span class="check">✓</span> 24/7 Phone support</li>
+                </ul>
+                <button class="glass-btn" style="width:100%">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="logo-icon" style="width:16px; height:16px"></div>
+            VAITER
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact: hello@vaiter.ai</a>
+        </div>
+        <p>&copy; 2026 Vaiter Inc. All rights reserved.</p>
+        <p class="signature">Designed for modern hospitality crews.</p>
+    </footer>
+
+    <script>
+        // Sticky Nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Audio Context Setup (lazy loaded on first interaction to comply with browser policies)
+        let audioCtx;
+        function playChime(type) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'hand') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+                osc.frequency.exponentialRampToValueAtTime(1760, audioCtx.currentTime + 0.1); // Up to A6
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'scan') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Simulator Logic
+        let alertCount = 0;
+        let solvedCount = 0;
+        const feedList = document.getElementById('feed-list');
+        const emptyState = document.getElementById('empty-state');
+        const badge = document.getElementById('alert-badge');
+        const solvedCounter = document.getElementById('solved-count');
+
+        function triggerAlert(type) {
+            playChime(type);
+            alertCount++;
+            
+            if (emptyState) emptyState.style.display = 'none';
+            
+            const tableNum = Math.floor(Math.random() * 20) + 1;
+            const timeStr = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+            
+            const el = document.createElement('div');
+            el.className = `feed-item type-${type}`;
+            el.innerHTML = `
+                <div>
+                    <strong style="color: ${type === 'hand' ? 'var(--crimson-emergency)' : 'var(--amber-warning)'}">
+                        ${type === 'hand' ? 'Hand Raised' : 'Looking for Staff'}
+                    </strong>
+                    <div style="color: white; margin-top: 4px;">Table ${tableNum}</div>
+                </div>
+                <div style="text-align: right">
+                    <div class="feed-meta">${timeStr}</div>
+                    <div class="feed-meta" style="color: white; margin-top: 4px;" id="timer-${alertCount}">0s wait</div>
+                </div>
+            `;
+            
+            feedList.prepend(el);
+            updateBadge();
+            
+            // Simple timer
+            let sec = 0;
+            const timerEl = el.querySelector(`#timer-${alertCount}`);
+            const int = setInterval(() => {
+                sec++;
+                if(timerEl) timerEl.innerText = `${sec}s wait`;
+                if(sec > 300) clearInterval(int); // stop after 5 mins
+            }, 1000);
+            
+            // Keep max 5 items
+            if (feedList.children.length > 5) {
+                feedList.removeChild(feedList.lastChild);
+            }
+        }
+
+        function solveAlert() {
+            if (feedList.children.length > 0 && feedList.children[0] !== emptyState) {
+                const el = feedList.children[0];
+                el.style.opacity = '0.5';
+                el.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    if (feedList.contains(el)) {
+                        feedList.removeChild(el);
+                        alertCount--;
+                        solvedCount++;
+                        solvedCounter.innerText = solvedCount;
+                        updateBadge();
+                        if (feedList.children.length === 0) {
+                            emptyState.style.display = 'block';
+                            feedList.appendChild(emptyState);
+                        }
+                    }
+                }, 300);
+            }
+        }
+
+        function updateBadge() {
+            badge.innerText = `${alertCount} Active`;
+            if (alertCount > 0) {
+                badge.style.background = 'rgba(244, 63, 94, 0.2)';
+                badge.style.color = 'var(--crimson-emergency)';
+            } else {
+                badge.style.background = 'rgba(16, 185, 129, 0.2)';
+                badge.style.color = 'var(--emerald-green)';
+            }
+        }
+
+        // Metrics Counter Animation
+        const metrics = document.querySelectorAll('.metric-value');
+        let animated = false;
+
+        function animateCounters() {
+            metrics.forEach(metric => {
+                const target = +metric.getAttribute('data-target');
+                const isPercent = metric.innerText.includes('%');
+                const isMinus = metric.innerText.includes('-');
+                const isPlus = metric.innerText.includes('+');
+                let count = 0;
+                const updateCount = () => {
+                    const inc = target / 40;
+                    if (count < target) {
+                        count += inc;
+                        let val = Math.ceil(count);
+                        metric.innerText = `${isMinus ? '-' : isPlus ? '+' : ''}${val}${isPercent ? '%' : ''}`;
+                        setTimeout(updateCount, 40);
+                    } else {
+                        metric.innerText = `${isMinus ? '-' : isPlus ? '+' : ''}${target}${isPercent ? '%' : ''}`;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        const metricsSection = document.getElementById('metrics');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !animated) {
+                animateCounters();
+                animated = true;
+            }
+        }, { threshold: 0.5 });
+        
+        observer.observe(metricsSection);
+
+    </script>
+</body>
+</html>
